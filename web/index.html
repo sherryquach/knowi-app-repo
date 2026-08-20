@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Countertop &mdash; Product &amp; Upsell Analysis</title>
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <svg class="brand-mark" width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+          <rect x="2" y="14" width="30" height="16" rx="1.5" fill="#a8722f" />
+          <rect x="2" y="14" width="30" height="4" fill="#7c4f1d" />
+          <rect x="7" y="6" width="7" height="10" rx="1" fill="#fbf5ec" stroke="#7c4f1d" stroke-width="1.5" />
+          <rect x="20" y="6" width="7" height="10" rx="1" fill="#fbf5ec" stroke="#7c4f1d" stroke-width="1.5" />
+          <circle cx="10.5" cy="24" r="2.4" fill="#fbf5ec" />
+          <circle cx="23.5" cy="24" r="2.4" fill="#fbf5ec" />
+        </svg>
+        <div class="brand-text">
+          <span class="brand-title">Countertop</span>
+          <span class="brand-subtitle">Product &amp; Upsell Desk</span>
+        </div>
+      </div>
+      <nav class="tab-nav" role="tablist" aria-label="Sections">
+        <button type="button" class="tab-button is-active" role="tab" aria-selected="true" aria-controls="panel-floor" id="tab-floor" data-tab="floor">Sales floor</button>
+        <button type="button" class="tab-button" role="tab" aria-selected="false" aria-controls="panel-dashboard" id="tab-dashboard" data-tab="dashboard">Product Mix dashboard</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <div id="loading-state" class="state-block">
+      <div class="spinner" aria-hidden="true"></div>
+      <h2>Reading today's tickets&hellip;</h2>
+      <p>Pulling recent transactions to line up the strongest upsell moves.</p>
+    </div>
+
+    <div id="error-state" class="state-block" hidden>
+      <h2>Couldn't load the sales floor</h2>
+      <p id="error-message">Something went wrong while fetching transactions.</p>
+      <button type="button" class="btn" id="retry-load">Try again</button>
+    </div>
+
+    <div id="session-expired-state" class="state-block" hidden>
+      <h2>Your session has ended</h2>
+      <p>Sign back in to keep working with the sales floor and dashboards.</p>
+      <a class="login-link" href="login">Sign in again</a>
+    </div>
+
+    <div id="dashboard-content" hidden>
+
+      <section class="hero">
+        <div class="hero-grain" aria-hidden="true"></div>
+        <div class="hero-content">
+          <span class="hero-eyebrow">Shift briefing</span>
+          <h1>Know what to suggest before the customer asks.</h1>
+          <p>Live transaction patterns turned into concrete bundle, promote, and upsell moves &mdash; built for whoever is standing at the register today.</p>
+        </div>
+      </section>
+
+      <div id="kpi-grid" class="kpi-grid" aria-label="Key performance indicators"></div>
+
+      <div role="tabpanel" id="panel-floor" aria-labelledby="tab-floor" class="tab-panel">
+
+        <section class="locations-section" aria-label="Filter by location">
+          <h2 class="section-title">By location <span class="section-hint">tap to filter the sales floor below</span></h2>
+          <div id="location-list" class="locations-row"></div>
+        </section>
+
+        <div class="floor-grid">
+          <section class="card" aria-label="Top selling items">
+            <h2 class="section-title">Top sellers <span class="section-hint">by revenue</span></h2>
+            <div id="top-sellers-list"></div>
+          </section>
+
+          <section class="card" aria-label="Items that need a push">
+            <h2 class="section-title">Needs a push <span class="section-hint">lowest revenue movers</span></h2>
+            <ul id="laggards-list" class="laggard-list"></ul>
+          </section>
+        </div>
+
+        <section class="pairs-section" aria-label="Items frequently bought together">
+          <h2 class="section-title">Bought together <span class="section-hint">candidates for a named bundle</span></h2>
+          <div id="pairs-grid" class="pairs-grid"></div>
+        </section>
+
+        <section class="rec-section" aria-label="Upsell strategy recommendations">
+          <h2 class="section-title">Today's upsell plays</h2>
+          <div id="rec-list" class="rec-list"></div>
+        </section>
+
+      </div>
+
+      <div role="tabpanel" id="panel-dashboard" aria-labelledby="tab-dashboard" class="tab-panel" hidden>
+        <p class="dashboard-panel-intro">The full Product Mix dashboard, live from Knowi. Use it alongside the sales floor view for deeper category and trend detail.</p>
+        <div id="dashboard-frame-wrap" class="dashboard-frame-wrap">
+          <div id="dashboard-loading" class="dashboard-loading" hidden>
+            <div class="spinner" aria-hidden="true"></div>
+            <p>Loading the Product Mix dashboard&hellip;</p>
+          </div>
+          <div id="dashboard-error" class="dashboard-error" hidden>
+            <span class="dash-error-text">Could not load the dashboard.</span>
+            <button type="button" class="btn btn-secondary" id="retry-dashboard">Try again</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <p>Countertop &middot; Built for store managers and floor staff</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

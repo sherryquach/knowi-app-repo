@@ -1,0 +1,1 @@
+{"v":2,"service":"server/app.mjs","bindings":[{"key":"product-mix","type":"dashboard","id":205548},{"key":"pos-transactions","type":"data","id":166261},{"key":"restaurants","type":"data","id":177760}]}
